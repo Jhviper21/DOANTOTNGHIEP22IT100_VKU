@@ -1,0 +1,81 @@
+{
+  "dataset": "Physiological and Inertial Features based Dataset for Falls and Activities: PIF v2",
+  "citation": "Kaur, R., Sharma, R., & Dhaliwal, M. K. (2024). Physiological and Inertial Features based Dataset for Falls and Activities: PIF v2. Procedia Computer Science, 235, 1268-1277.",
+  "source_ref": "https://doi.org/10.17632/phb9y6cp5c.2",
+  "article_ref": "https://doi.org/10.1016/j.procs.2024.04.120",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_kind": "PUBLIC_DATASET",
+  "paper_nominal_sampling_rate_hz": 10,
+  "observed_median_sampling_rate_hz": 5,
+  "output_sampling_rate_hz": 5,
+  "placement": "waist",
+  "sensor_model": "MPU6050",
+  "participants_included": [
+    "pif-1",
+    "pif-10",
+    "pif-11",
+    "pif-12",
+    "pif-13",
+    "pif-14",
+    "pif-15",
+    "pif-16",
+    "pif-17",
+    "pif-18",
+    "pif-19",
+    "pif-2",
+    "pif-20",
+    "pif-21",
+    "pif-22",
+    "pif-23",
+    "pif-24",
+    "pif-25",
+    "pif-26",
+    "pif-27",
+    "pif-3",
+    "pif-4",
+    "pif-5",
+    "pif-6",
+    "pif-7",
+    "pif-8",
+    "pif-9"
+  ],
+  "recording_files_processed": 54,
+  "elapsed_hour_rollovers_unwrapped": 5,
+  "csv_files_ignored": 0,
+  "rows_written": 51324,
+  "rows_skipped_missing_or_invalid": 2032,
+  "rows_skipped_out_of_sensor_range": 5,
+  "rows_by_binary_label": {
+    "NORMAL": 24570,
+    "FALL": 26754
+  },
+  "binary_label_mapping": "activity label containing 'fall' -> FALL; all other non-empty labels -> NORMAL",
+  "channel_source_units": {
+    "accelerometer": "g",
+    "gyroscope": "dps"
+  },
+  "scale_used": {
+    "accel_lsb_per_g": null,
+    "gyro_lsb_per_dps": null
+  },
+  "source_channels_used": [
+    "accel_x_g",
+    "accel_y_g",
+    "accel_z_g",
+    "gyro_x_dps",
+    "gyro_y_dps",
+    "gyro_z_dps"
+  ],
+  "source_channels_omitted": [
+    "ECG, EMG, GSR, temperature, angles, participant demographics and medical metadata"
+  ],
+  "known_limitations": [
+    "The paper reports 10 Hz, but all 54 CSV Datetime columns inspected here have a median interval of 0.2 seconds (5 Hz). The importer preserves those elapsed timestamps; preprocessing targets 5 Hz rather than inventing missing 10 Hz samples.",
+    "FallWatch has an experimental 5 Hz profile aligned with these observed timestamps, so the data rate is configuration-compatible for a prototype export. This does not validate real-world fall-detection safety or confirm inference on the ESP32-S3.",
+    "The source paper does not state the MPU6050 full-scale ranges used for all recordings. Raw-count imports require scale values verified from the source data/configuration.",
+    "Falls are performed activities in the dataset and do not represent spontaneous real-world falls.",
+    "This importer does not open or copy Participants.xlsx or other demographic/medical fields."
+  ],
+  "source_is_independently_verified": false
+}

@@ -1,0 +1,27 @@
+{
+  "sampling_rate_hz": 50,
+  "sampling_tolerance_fraction": 0.1,
+  "window_duration_seconds": 2.0,
+  "overlap": 0.5,
+  "max_gap_factor": 2.5,
+  "group_by": "participant_id",
+  "deployment_placement": "waist",
+  "deployment_sensor_model": "MPU6050",
+  "split": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15,
+    "seed": 42,
+    "search_attempts": 512
+  },
+  "classes": ["NORMAL", "FALL"],
+  "selection_metric": "fall_f1",
+  "models": {
+    "feature_tree_max_depth": 8,
+    "mlp_epochs": 60,
+    "mlp_batch_size": 32,
+    "cnn_epochs": 60,
+    "cnn_batch_size": 32,
+    "early_stopping_patience": 8
+  }
+}

@@ -1,0 +1,25 @@
+backend/.venv/
+backend/__pycache__/
+backend/app/__pycache__/
+backend/fallwatch.db
+backend/*.db-shm
+backend/*.db-wal
+__pycache__/
+*.py[cod]
+firmware/.arduino/
+.DS_Store
+.hg-build/
+
+# Local credentials and generated model payloads
+.env
+.env.*
+!.env.example
+**/secrets.h
+firmware/fallwatch_mqtt/model_data.h
+
+# Build and dependency output
+node_modules/
+**/node_modules/
+**/dist/
+**/coverage/
+**/.venv/

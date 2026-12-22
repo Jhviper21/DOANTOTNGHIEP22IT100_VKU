@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon.svg">
+  <title>FallWatch · Giám sát thiết bị</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">F</span><span>FallWatch<small>GIÁM SÁT THIẾT BỊ ĐEO</small></span></a>
+      <div class="header-right"><span class="live-dot"></span><span id="updated">Đang kết nối…</span><button id="install-app" class="refresh-button install-button" type="button" hidden>Cài ứng dụng</button></div>
+    </header>
+
+    <section class="intro">
+      <div><p class="eyebrow">TỔNG QUAN HỆ THỐNG</p><h1>Theo dõi sức khỏe &amp; an toàn</h1><p class="subtitle">Giám sát hoạt động và phát hiện té ngã trên ESP32-S3</p></div>
+      <span class="date-chip" id="today"></span>
+    </section>
+
+    <section class="cards" aria-label="Trạng thái thiết bị">
+      <article class="card status-card"><div class="card-label">KẾT NỐI THIẾT BỊ</div><div class="card-value"><span id="connection-dot" class="status-dot muted"></span><span id="connection">Chưa có dữ liệu</span></div><div class="card-note" id="device-id">Chờ ESP32 gửi dữ liệu</div></article>
+      <article class="card"><div class="card-label">HOẠT ĐỘNG</div><div class="card-value" id="activity">—</div><div class="card-note" id="activity-time">Chưa ghi nhận</div></article>
+      <article class="card"><div class="card-label">PIN THIẾT BỊ</div><div class="card-value"><span id="battery">—</span><small class="unit">%</small></div><div class="meter"><span id="battery-meter"></span></div></article>
+      <article class="card"><div class="card-label">NHỊP TIM · THAM KHẢO</div><div class="card-value"><span id="heart-rate">—</span><small class="unit">bpm</small></div><div class="card-note">Chỉ hiển thị khi có cảm biến</div></article>
+      <article class="card"><div class="card-label">SpO₂ · THAM KHẢO</div><div class="card-value"><span id="spo2">—</span><small class="unit">%</small></div><div class="card-note">Không dùng để chẩn đoán</div></article>
+      <article class="card alert-card"><div class="card-label">CẢNH BÁO GẦN NHẤT</div><div class="card-value" id="last-alert">Chưa có</div><div class="card-note" id="alert-time">Sự kiện sẽ xuất hiện tại đây</div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">NHẬT KÝ</p><h2>Lịch sử cảnh báo</h2></div><div class="panel-actions"><button id="notifications" class="refresh-button" type="button">Bật thông báo</button><button id="refresh" class="refresh-button" type="button">Làm mới</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>SỰ KIỆN</th><th>THIẾT BỊ</th><th>THỜI GIAN</th><th>CHI TIẾT</th></tr></thead><tbody id="events"><tr><td colspan="4" class="empty">Chưa có sự kiện. Dữ liệu sẽ hiển thị sau khi thiết bị gửi lên.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel trend-panel">
+        <div class="panel-heading"><div><p class="eyebrow">THEO DÕI THAM KHẢO</p><h2>Biểu đồ sức khỏe</h2></div><span class="range-label">48 lần đo gần nhất</span></div>
+        <div class="chart-block"><div class="chart-title">Nhịp tim <span>bpm</span></div><svg id="heart-chart" viewBox="0 0 600 150" role="img" aria-label="Biểu đồ nhịp tim"></svg></div>
+        <div class="chart-block"><div class="chart-title">SpO₂ <span>%</span></div><svg id="spo2-chart" viewBox="0 0 600 150" role="img" aria-label="Biểu đồ SpO2"></svg></div>
+        <p class="disclaimer">Thông số chỉ để tham khảo trong mô hình nghiên cứu, không dùng để chẩn đoán y tế.</p>
+      </article>
+      <article class="panel activity-panel">
+        <div class="panel-heading"><div><p class="eyebrow">HOẠT ĐỘNG THIẾT BỊ</p><h2>Lần ghi nhận gần đây</h2></div></div>
+        <div id="activity-history" class="activity-list"><div class="empty">Chưa nhận dữ liệu telemetry.</div></div>
+      </article>
+    </section>
+
+    <footer><span>FallWatch · ESP32-S3 · MPU6050 · TinyML · MQTT</span><span>Dữ liệu sức khỏe (nếu có) chỉ dùng tham khảo</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "fallwatch-software",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/api",
+    "apps/dashboard"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "dev": "concurrently -k -n API,WEB -c green,blue \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace @fallwatch/api",
+    "dev:web": "npm run dev --workspace @fallwatch/dashboard",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint apps/api/src apps/api/tests apps/dashboard/src apps/dashboard/tests",
+    "db:migrate": "npm run db:migrate --workspace @fallwatch/api",
+    "admin:bootstrap": "npm run admin:bootstrap --workspace @fallwatch/api",
+    "demo:mqtt": "npm run demo:mqtt --workspace @fallwatch/api",
+    "infra:native:start": "node scripts/native-infra.mjs start",
+    "infra:native:stop": "node scripts/native-infra.mjs stop",
+    "infra:native:status": "node scripts/native-infra.mjs status"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^9.2.0",
+    "eslint": "^10.13.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript-eslint": "^8.71.2"
+  }
+}

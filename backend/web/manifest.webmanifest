@@ -1,0 +1,15 @@
+{
+  "name": "FallWatch – Giám sát sức khỏe",
+  "short_name": "FallWatch",
+  "description": "Theo dõi hoạt động và cảnh báo té ngã từ thiết bị ESP32-S3.",
+  "lang": "vi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f5",
+  "theme_color": "#177b65",
+  "icons": [
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

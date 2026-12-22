@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600" role="img" aria-labelledby="title desc">
+  <title id="title">HealthGuard AI hardware wiring block diagram</title>
+  <desc id="desc">ESP32-S3 centered wiring diagram with MPU6050, MAX30102, SOS button and alert outputs using the firmware pin map.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#edf3f8"/></linearGradient>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#154762"/><stop offset="1" stop-color="#0d2e43"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#14364b" flood-opacity=".12"/></filter>
+    <style>
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#18384d}
+      .title{font-size:34px;font-weight:850;letter-spacing:.4px}
+      .subtitle{font-size:16px;font-weight:600;fill:#687f8f}
+      .section{font-size:20px;font-weight:850}
+      .module{font-size:18px;font-weight:850}
+      .small{font-size:13px;font-weight:650;fill:#627b8b}
+      .pintext{font-size:14px;font-weight:800}
+      .tagtext{font-size:13px;font-weight:850;fill:#fff}
+      .wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+      .dash{fill:#fff;stroke-width:2.5;stroke-dasharray:10 8}
+      .light{fill:#fff}
+      .lightSub{fill:#c6d8e1}
+    </style>
+  </defs>
+  <rect width="1600" height="1600" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <rect x="40" y="35" width="1520" height="100" rx="20" fill="#fff" stroke="#d7e3ea" stroke-width="2" filter="url(#shadow)"/>
+  <text x="78" y="82" class="title">HEALTHGUARD AI · HARDWARE CONNECTION DIAGRAM</text>
+  <text x="80" y="112" class="subtitle">ESP32-S3 prototype · Firmware pin map · English labels · No OLED</text>
+
+  <!-- Section outlines -->
+  <rect x="40" y="165" width="440" height="850" rx="20" class="dash" stroke="#6aad7f"/>
+  <rect x="500" y="165" width="600" height="850" rx="20" class="dash" stroke="#6b8fe0"/>
+  <rect x="1120" y="165" width="440" height="850" rx="20" class="dash" stroke="#e37d7d"/>
+  <text x="68" y="205" class="section" fill="#267344">1 · SENSOR INPUTS</text>
+  <text x="528" y="205" class="section" fill="#244caa">2 · ESP32-S3 CONTROLLER</text>
+  <text x="1148" y="205" class="section" fill="#b33030">3 · ALERT OUTPUTS</text>
+
+  <!-- Sensor modules -->
+  <rect x="62" y="235" width="396" height="330" rx="16" fill="#fff" stroke="#b7d8c1" stroke-width="1.8"/>
+  <text x="84" y="272" class="module">MPU6050 · GY-521</text>
+  <text x="84" y="296" class="small">Motion sensor · I²C address 0x68</text>
+  <rect x="84" y="320" width="350" height="210" rx="12" fill="#f7fafc"/>
+  <text x="105" y="359" class="pintext">VCC</text><circle cx="458" cy="354" r="6" fill="#df4148"/>
+  <text x="105" y="404" class="pintext">GND</text><circle cx="458" cy="399" r="6" fill="#263849"/>
+  <text x="105" y="449" class="pintext">SDA</text><circle cx="458" cy="444" r="6" fill="#168a5b"/>
+  <text x="105" y="494" class="pintext">SCL</text><circle cx="458" cy="489" r="6" fill="#286cdb"/>
+  <text x="84" y="548" class="small">AD0 may stay low. INT is unused.</text>
+
+  <rect x="62" y="600" width="396" height="350" rx="16" fill="#fff" stroke="#cbbbe1" stroke-width="1.8"/>
+  <text x="84" y="637" class="module">MAX30102</text>
+  <text x="84" y="661" class="small">Heart rate and SpO₂ · I²C address 0x57</text>
+  <rect x="84" y="685" width="350" height="215" rx="12" fill="#faf8fd"/>
+  <text x="105" y="724" class="pintext">VIN / VCC*</text><circle cx="458" cy="719" r="6" fill="#df4148"/>
+  <text x="105" y="769" class="pintext">GND</text><circle cx="458" cy="764" r="6" fill="#263849"/>
+  <text x="105" y="814" class="pintext">SDA</text><circle cx="458" cy="809" r="6" fill="#8056bd"/>
+  <text x="105" y="859" class="pintext">SCL</text><circle cx="458" cy="854" r="6" fill="#df8a22"/>
+  <text x="84" y="928" font-size="12" font-weight="700" fill="#a75c1c">*Use 3V3 only if the breakout accepts 3.3 V input.</text>
+
+  <!-- Center board -->
+  <rect x="635" y="255" width="330" height="690" rx="28" fill="url(#board)" stroke="#0a2739" stroke-width="4" filter="url(#shadow)"/>
+  <rect x="700" y="300" width="200" height="205" rx="16" fill="#c2cdd2"/>
+  <rect x="727" y="328" width="146" height="150" rx="11" fill="#a9b7bd"/>
+  <text x="800" y="386" text-anchor="middle" font-size="24" font-weight="900">ESP32-S3</text>
+  <text x="800" y="418" text-anchor="middle" font-size="16" font-weight="800">N16R8</text>
+  <text x="800" y="455" text-anchor="middle" font-size="13" font-weight="700" fill="#536b78">Edge controller</text>
+  <rect x="735" y="540" width="130" height="44" rx="11" fill="#1b4b64" stroke="#5b8193" stroke-width="1.5"/>
+  <text x="800" y="568" text-anchor="middle" font-size="14" font-weight="850" class="light">USB-C POWER</text>
+  <text x="800" y="630" text-anchor="middle" font-size="14" font-weight="850" class="light">PIN MAP</text>
+  <text x="800" y="659" text-anchor="middle" font-size="13" font-weight="650" class="lightSub">MPU6050 · GPIO16 / GPIO17</text>
+  <text x="800" y="686" text-anchor="middle" font-size="13" font-weight="650" class="lightSub">MAX30102 · GPIO10 / GPIO11</text>
+  <text x="800" y="735" text-anchor="middle" font-size="13" font-weight="650" class="lightSub">SOS GPIO4 · LED GPIO5</text>
+  <text x="800" y="762" text-anchor="middle" font-size="13" font-weight="650" class="lightSub">Buzzer GPIO6 · Vibration GPIO7</text>
+  <text x="800" y="872" text-anchor="middle" font-size="13" font-weight="700" class="lightSub">Follow GPIO labels printed on PCB</text>
+
+  <!-- Controller pin tags, left side -->
+  <g>
+    <rect x="510" y="336" width="125" height="36" rx="9" fill="#df4148"/><text x="572" y="359" text-anchor="middle" class="tagtext">3V3</text>
+    <rect x="510" y="381" width="125" height="36" rx="9" fill="#263849"/><text x="572" y="404" text-anchor="middle" class="tagtext">GND</text>
+    <rect x="510" y="426" width="125" height="36" rx="9" fill="#168a5b"/><text x="572" y="449" text-anchor="middle" class="tagtext">GPIO16</text>
+    <rect x="510" y="471" width="125" height="36" rx="9" fill="#286cdb"/><text x="572" y="494" text-anchor="middle" class="tagtext">GPIO17</text>
+    <rect x="510" y="701" width="125" height="36" rx="9" fill="#df4148"/><text x="572" y="724" text-anchor="middle" class="tagtext">3V3</text>
+    <rect x="510" y="746" width="125" height="36" rx="9" fill="#263849"/><text x="572" y="769" text-anchor="middle" class="tagtext">GND</text>
+    <rect x="510" y="791" width="125" height="36" rx="9" fill="#8056bd"/><text x="572" y="814" text-anchor="middle" class="tagtext">GPIO10</text>
+    <rect x="510" y="836" width="125" height="36" rx="9" fill="#df8a22"/><text x="572" y="859" text-anchor="middle" class="tagtext">GPIO11</text>
+  </g>
+
+  <!-- Controller pin tags, right side -->
+  <g>
+    <rect x="965" y="332" width="125" height="36" rx="9" fill="#d88a1d"/><text x="1027" y="355" text-anchor="middle" class="tagtext">GPIO4</text>
+    <rect x="965" y="377" width="125" height="36" rx="9" fill="#263849"/><text x="1027" y="400" text-anchor="middle" class="tagtext">GND</text>
+    <rect x="965" y="512" width="125" height="36" rx="9" fill="#18a0b8"/><text x="1027" y="535" text-anchor="middle" class="tagtext">GPIO5</text>
+    <rect x="965" y="557" width="125" height="36" rx="9" fill="#263849"/><text x="1027" y="580" text-anchor="middle" class="tagtext">GND</text>
+    <rect x="965" y="682" width="125" height="36" rx="9" fill="#8056bd"/><text x="1027" y="705" text-anchor="middle" class="tagtext">GPIO6</text>
+    <rect x="965" y="727" width="125" height="36" rx="9" fill="#263849"/><text x="1027" y="750" text-anchor="middle" class="tagtext">GND</text>
+    <rect x="965" y="812" width="125" height="36" rx="9" fill="#df8a22"/><text x="1027" y="835" text-anchor="middle" class="tagtext">GPIO7</text>
+    <rect x="965" y="857" width="125" height="36" rx="9" fill="#263849"/><text x="1027" y="880" text-anchor="middle" class="tagtext">GND</text>
+  </g>
+
+  <!-- Alert device cards -->
+  <rect x="1142" y="235" width="396" height="180" rx="16" fill="#fff" stroke="#ecc1c1" stroke-width="1.8"/>
+  <text x="1164" y="272" class="module">SOS BUTTON</text>
+  <text x="1164" y="303" class="small">Normally-open · active low</text>
+  <circle cx="1190" cy="357" r="22" fill="#e24a55"/><circle cx="1190" cy="357" r="10" fill="#fff"/>
+  <text x="1230" y="352" class="pintext">GPIO4 → button contact A</text>
+  <text x="1230" y="382" class="pintext">GND → button contact B</text>
+
+  <rect x="1142" y="445" width="396" height="180" rx="16" fill="#fff" stroke="#ecc1c1" stroke-width="1.8"/>
+  <text x="1164" y="482" class="module">STATUS LED · OPTIONAL</text>
+  <text x="1164" y="513" class="small">Current-limiting resistor required</text>
+  <circle cx="1190" cy="568" r="20" fill="#eaf5ff" stroke="#2781c1" stroke-width="4"/>
+  <text x="1230" y="562" class="pintext">GPIO5 → 220–1kΩ → LED anode</text>
+  <text x="1230" y="592" class="pintext">LED cathode → GND</text>
+
+  <rect x="1142" y="655" width="396" height="295" rx="16" fill="#fff" stroke="#ecc1c1" stroke-width="1.8"/>
+  <text x="1164" y="692" class="module">BUZZER AND VIBRATION</text>
+  <text x="1164" y="721" class="small">Use transistor or MOSFET drivers</text>
+  <circle cx="1190" cy="777" r="19" fill="#263849"/><circle cx="1190" cy="777" r="6" fill="#0c1e2a"/>
+  <text x="1230" y="773" class="pintext">GPIO6 → buzzer driver IN</text>
+  <text x="1230" y="803" class="pintext">Buzzer supply → rated V+</text>
+  <circle cx="1190" cy="863" r="18" fill="#cbd8de" stroke="#718792" stroke-width="3"/>
+  <text x="1230" y="858" class="pintext">GPIO7 → motor driver IN</text>
+  <text x="1230" y="888" class="pintext">Motor supply → suitable V+</text>
+  <text x="1164" y="927" font-size="12" font-weight="700" fill="#a75c1c">Never connect buzzer or motor directly to GPIO.</text>
+
+  <!-- Wiring paths: sensors to ESP32-S3 -->
+  <path class="wire" stroke="#df4148" d="M458 354H510"/><path class="wire" stroke="#263849" d="M458 399H510"/>
+  <path class="wire" stroke="#168a5b" d="M458 444H510"/><path class="wire" stroke="#286cdb" d="M458 489H510"/>
+  <path class="wire" stroke="#df4148" d="M458 719H510"/><path class="wire" stroke="#263849" d="M458 764H510"/>
+  <path class="wire" stroke="#8056bd" d="M458 809H510"/><path class="wire" stroke="#df8a22" d="M458 854H510"/>
+  <!-- Wiring paths: ESP32-S3 to alert devices -->
+  <path class="wire" stroke="#d88a1d" d="M1090 350H1142"/><path class="wire" stroke="#263849" d="M1090 395H1142"/>
+  <path class="wire" stroke="#18a0b8" d="M1090 530H1142"/><path class="wire" stroke="#263849" d="M1090 575H1142"/>
+  <path class="wire" stroke="#8056bd" d="M1090 700H1142"/><path class="wire" stroke="#263849" d="M1090 745H1142"/>
+  <path class="wire" stroke="#df8a22" d="M1090 830H1142"/><path class="wire" stroke="#263849" d="M1090 875H1142"/>
+
+  <!-- Power and communication panels -->
+  <rect x="40" y="1045" width="720" height="395" rx="20" class="dash" stroke="#e2aa5c"/>
+  <rect x="790" y="1045" width="770" height="395" rx="20" class="dash" stroke="#a38bd0"/>
+  <text x="68" y="1085" class="section" fill="#b46c18">4 · POWER</text>
+  <text x="818" y="1085" class="section" fill="#6a4c9b">5 · COMMUNICATION AND MONITORING</text>
+
+  <rect x="72" y="1115" width="292" height="112" rx="14" fill="#fff" stroke="#efcfaa" stroke-width="1.5"/>
+  <text x="218" y="1157" text-anchor="middle" font-size="18" font-weight="850">USB-C · 5 V</text>
+  <text x="218" y="1188" text-anchor="middle" class="small">Powers the ESP32-S3 board</text>
+  <path d="M375 1171H414" stroke="#d88a1d" stroke-width="5" marker-end="url(#arrow)"/>
+  <rect x="430" y="1115" width="292" height="112" rx="14" fill="#fff" stroke="#efcfaa" stroke-width="1.5"/>
+  <text x="576" y="1157" text-anchor="middle" font-size="18" font-weight="850">3V3 + COMMON GND</text>
+  <text x="576" y="1188" text-anchor="middle" class="small">For compatible sensor breakouts</text>
+  <text x="72" y="1270" font-size="14" font-weight="700" fill="#855f3d">Check the MAX30102 breakout voltage rating before connecting VIN/VCC.</text>
+  <text x="72" y="1302" font-size="14" font-weight="700" fill="#855f3d">Use separate rated supplies for motor or buzzer when required.</text>
+  <text x="72" y="1352" class="small">Disconnect USB before changing any wiring.</text>
+
+  <rect x="822" y="1115" width="138" height="82" rx="14" fill="#fff" stroke="#d4c9e8" stroke-width="1.5"/>
+  <text x="891" y="1149" text-anchor="middle" font-size="15" font-weight="850">ESP32-S3</text>
+  <text x="891" y="1175" text-anchor="middle" class="small">device</text>
+  <path d="M966 1156H1004" stroke="#8056bd" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="1016" y="1115" width="138" height="82" rx="14" fill="#fff" stroke="#d4c9e8" stroke-width="1.5"/>
+  <text x="1085" y="1149" text-anchor="middle" font-size="15" font-weight="850">Wi-Fi</text>
+  <text x="1085" y="1175" text-anchor="middle" class="small">2.4 GHz</text>
+  <path d="M1160 1156H1198" stroke="#8056bd" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="1210" y="1115" width="138" height="82" rx="14" fill="#fff" stroke="#d4c9e8" stroke-width="1.5"/>
+  <text x="1279" y="1149" text-anchor="middle" font-size="15" font-weight="850">MQTT</text>
+  <text x="1279" y="1175" text-anchor="middle" class="small">broker</text>
+  <path d="M1354 1156H1392" stroke="#8056bd" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="1404" y="1115" width="126" height="82" rx="14" fill="#fff" stroke="#d4c9e8" stroke-width="1.5"/>
+  <text x="1467" y="1149" text-anchor="middle" font-size="15" font-weight="850">Web app</text>
+  <text x="1467" y="1175" text-anchor="middle" class="small">dashboard</text>
+  <text x="822" y="1250" font-size="14" font-weight="650" fill="#667f8e">Device publishes sensor data and alerts. The dashboard shows received data.</text>
+  <text x="822" y="1282" font-size="14" font-weight="650" fill="#667f8e">AI results appear only after a valid TinyML model is enabled in firmware.</text>
+  <text x="822" y="1352" class="small">OLED and battery-voltage measurement are not included.</text>
+
+  <!-- Legend -->
+  <rect x="40" y="1470" width="1520" height="88" rx="18" fill="#fff" stroke="#d7e3ea" stroke-width="1.5"/>
+  <text x="68" y="1522" font-size="15" font-weight="850">WIRE KEY</text>
+  <path d="M190 1515h50" stroke="#df4148" stroke-width="5"/><text x="252" y="1521" font-size="14" font-weight="700">3V3 power</text>
+  <path d="M390 1515h50" stroke="#263849" stroke-width="5"/><text x="452" y="1521" font-size="14" font-weight="700">Common GND</text>
+  <path d="M620 1515h50" stroke="#168a5b" stroke-width="5"/><path d="M670 1515h50" stroke="#8056bd" stroke-width="5"/>
+  <text x="732" y="1521" font-size="14" font-weight="700">Signal wires are labeled by GPIO and module pin</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8056bd"/></marker>
+  </defs>
+</svg>

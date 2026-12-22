@@ -1,0 +1,123 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fallwatch}
+      POSTGRES_USER: ${POSTGRES_USER:-fallwatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in software/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fallwatch} -d ${POSTGRES_DB:-fallwatch}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    user: "0:0"
+    env_file:
+      - ../.env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mosquitto_passwd -b -c /mosquitto/data/password_file "$${MQTT_USERNAME}" "$${MQTT_PASSWORD}" &&
+        chown -R mosquitto:mosquitto /mosquitto/data &&
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
+    ports:
+      - "${MQTT_BIND_ADDRESS:-127.0.0.1}:${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+
+  migrate:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: "no"
+    command: ["node", "dist/db/migrate.js"]
+    environment: &api_environment
+      NODE_ENV: production
+      API_PORT: 4000
+      DATABASE_URL: postgres://${POSTGRES_USER:-fallwatch}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-fallwatch}
+      MQTT_URL: mqtt://mosquitto:1883
+      MQTT_CLIENT_ID: fallwatch-api
+      MQTT_USERNAME: ${MQTT_USERNAME:?Set MQTT_USERNAME in software/.env}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD in software/.env}
+      MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:-eldercare}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in software/.env}
+      DEVICE_API_KEY: ${DEVICE_API_KEY:?Set DEVICE_API_KEY in software/.env}
+      CORS_ORIGINS: https://${SITE_DOMAIN:?Set SITE_DOMAIN in software/.env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *api_environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      mosquitto:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    build:
+      context: ..
+      dockerfile: apps/dashboard/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_started
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN in software/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_started
+
+  admin-bootstrap:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    profiles: ["tools"]
+    command: ["node", "dist/scripts/bootstrap-admin.js"]
+    environment:
+      <<: *api_environment
+      ADMIN_NAME: ${ADMIN_NAME:?Set ADMIN_NAME in software/.env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in software/.env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in software/.env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres_data:
+  mosquitto_data:
+  caddy_data:
+  caddy_config:

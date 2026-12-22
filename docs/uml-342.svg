@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1800" viewBox="0 0 1500 1800">
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="#264560"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial" font-size="24" text-anchor="middle" fill="#173855">
+<text x="750" y="44" font-weight="700">HEALTHGUARD AI    /    3.4b     •     Xử lý một bản tin MQTT và xác nhận cảnh báo</text>
+<rect x="15" y="72" width="735" height="1708" rx="0" fill="#fbfdff" stroke="#7795ab" stroke-width="2"/>
+<rect x="15" y="72" width="735" height="64" rx="0" fill="#d7e9f7" stroke="#7795ab" stroke-width="2"/>
+<text x="382" y="112" font-weight="700">Node.js / Express  •  PostgreSQL</text>
+<rect x="750" y="72" width="735" height="1708" rx="0" fill="#fbfdff" stroke="#7795ab" stroke-width="2"/>
+<rect x="750" y="72" width="735" height="64" rx="0" fill="#d7e9f7" stroke="#7795ab" stroke-width="2"/>
+<text x="1117" y="112" font-weight="700">React / PWA  •  Người chăm sóc</text>
+<circle cx="355" cy="172" r="13"/>
+<path d="M355 185V211" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="118" y="211" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="355" y="247.5" font-weight="400">Nhận telemetry hoặc cảnh báo MQTT</text>
+<text x="355" y="278.5" font-weight="400">Kiểm tra topic, JSON, schema và nguồn</text>
+<path d="M355 299V335" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M355 335l216 55 -216 55 -216 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="355" y="398" font-weight="400">Hợp lệ?</text>
+<path d="M571 390H674V475" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="632" y="368" font-weight="400">[Không]</text>
+<circle cx="674" cy="494" r="13"/>
+<circle cx="674" cy="494" r="19" stroke="#264560" stroke-width="2" fill="none"/>
+<path d="M355 445V490" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="400" y="475" font-weight="400">[Có]</text>
+<rect x="118" y="490" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="355" y="526.5" font-weight="400">Xác định DEVICE hoặc SIMULATION</text>
+<text x="355" y="557.5" font-weight="400">Kiểm tra trùng khi ghi PostgreSQL</text>
+<path d="M355 578V620" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M355 620l227 55 -227 55 -227 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="355" y="683" font-weight="400">Bản ghi mới?</text>
+<path d="M582 675H674V756" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="637" y="653" font-weight="400">[Không]</text>
+<circle cx="674" cy="775" r="13"/>
+<circle cx="674" cy="775" r="19" stroke="#264560" stroke-width="2" fill="none"/>
+<path d="M355 730V775" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="400" y="760" font-weight="400">[Có]</text>
+<rect x="118" y="775" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="355" y="811.5" font-weight="400">Phát sự kiện theo quyền qua Socket.IO</text>
+<text x="355" y="842.5" font-weight="400">Báo alert nếu có cảnh báo mới</text>
+<path d="M592 819H878" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="878" y="775" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="1115" y="811.5" font-weight="400">Nhận sự kiện, gọi lại REST API</text>
+<text x="1115" y="842.5" font-weight="400">Cập nhật dữ liệu được phép xem</text>
+<path d="M1115 863V915" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M1115 915l230 55 -230 55 -230 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="1115" y="978" font-weight="400">Xác nhận cảnh báo?</text>
+<path d="M1345 970H1425V1060" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="1380" y="948" font-weight="400">[Không]</text>
+<circle cx="1425" cy="1079" r="13"/>
+<circle cx="1425" cy="1079" r="19" stroke="#264560" stroke-width="2" fill="none"/>
+<path d="M1115 1025V1080" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="1160" y="1060" font-weight="400">[Có]</text>
+<rect x="878" y="1080" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="1115" y="1116.5" font-weight="400">Gửi PATCH kèm mã cảnh báo</text>
+<text x="1115" y="1147.5" font-weight="400">và token đăng nhập</text>
+<path d="M878 1124H592" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="118" y="1080" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="355" y="1116.5" font-weight="400">Xác thực phiên, kiểm tra quyền</text>
+<text x="355" y="1147.5" font-weight="400">và trạng thái chưa xử lý</text>
+<path d="M355 1168V1220" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M355 1220l225 55 -225 55 -225 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="355" y="1283" font-weight="400">Được phép xử lý?</text>
+<path d="M580 1275H878" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="726" y="1257" font-weight="400">[Không]</text>
+<rect x="878" y="1231" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="1115" y="1283" font-weight="400">Thông báo lỗi xác nhận</text>
+<path d="M1115 1319V1360" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<circle cx="1115" cy="1379" r="13"/>
+<circle cx="1115" cy="1379" r="19" stroke="#264560" stroke-width="2" fill="none"/>
+<path d="M355 1330V1415" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="400" y="1377" font-weight="400">[Có]</text>
+<rect x="118" y="1415" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="355" y="1451.5" font-weight="400">Lưu RESOLVED, người xử lý và thời gian</text>
+<text x="355" y="1482.5" font-weight="400">Phát sự kiện alert:resolved</text>
+<path d="M592 1459H878" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="878" y="1415" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="1115" y="1467" font-weight="400">Tải lại trạng thái và lịch sử cảnh báo</text>
+<path d="M1115 1503V1570" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<circle cx="1115" cy="1589" r="13"/>
+<circle cx="1115" cy="1589" r="19" stroke="#264560" stroke-width="2" fill="none"/>
+<rect x="797" y="195" width="637" height="440" rx="12" fill="#fff8ea" stroke="#7795ab" stroke-width="2"/>
+<text x="1115" y="253" font-weight="700">Phạm vi của biểu đồ</text>
+<text x="1115" y="301" font-weight="400">Mỗi lần xử lý tương ứng một bản tin.</text>
+<text x="1115" y="349" font-weight="400">Bản tin sai hoặc trùng không phát sự kiện mới.</text>
+<text x="1115" y="397" font-weight="400">Telemetry có cờ FALL có thể tạo cảnh báo</text>
+<text x="1115" y="445" font-weight="400">sau khi kiểm tra trùng. SOS đi qua topic alert.</text>
+<text x="1115" y="493" font-weight="400">Dashboard đã đăng nhập và đang kết nối.</text>
+<text x="1115" y="541" font-weight="400">Ngoài Socket.IO, giao diện còn tải lại dữ liệu</text>
+<text x="1115" y="589" font-weight="400">khi mở trang và định kỳ mỗi 15 giây.</text>
+<text x="750" y="1708" font-weight="400">Nút kết thúc chỉ kết thúc lượt xử lý đang xét. Các dịch vụ vẫn tiếp tục hoạt động.</text>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+/.venv/
+data/raw/*.csv
+data/raw/*.zip
+data/raw/SisFall_dataset/
+data/raw/PIFv2/
+data/raw/*PIF*/
+data/processed/*
+!data/processed/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+reports/generated/*
+!reports/generated/.gitkeep
+__pycache__/
+*.py[cod]

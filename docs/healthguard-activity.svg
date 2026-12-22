@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1460" viewBox="0 0 1200 1460">
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="#274766"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#153753" font-size="20">
+<rect x="10" y="10" width="580" height="1440" rx="0" fill="white" stroke="#396887" stroke-width="1.6"/>
+<rect x="10" y="10" width="580" height="60" rx="0" fill="#dae9f5" stroke="#396887" stroke-width="1.6"/>
+<text x="300" y="47" font-weight="700">ESP32-S3  ·  Firmware FallWatch</text>
+<rect x="590" y="10" width="330" height="1440" rx="0" fill="white" stroke="#396887" stroke-width="1.6"/>
+<rect x="590" y="10" width="330" height="60" rx="0" fill="#dae9f5" stroke="#396887" stroke-width="1.6"/>
+<text x="755" y="47" font-weight="700">MQTT và Node.js</text>
+<rect x="920" y="10" width="270" height="1440" rx="0" fill="white" stroke="#396887" stroke-width="1.6"/>
+<rect x="920" y="10" width="270" height="60" rx="0" fill="#dae9f5" stroke="#396887" stroke-width="1.6"/>
+<text x="1055" y="47" font-weight="700">React / PWA</text>
+<circle cx="300" cy="100" r="11" fill="#142e45"/>
+<path d="M300 111V135" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="80" y="135" width="440" height="70" rx="14" fill="#eaf4ff" stroke="#396887" stroke-width="1.6"/>
+<text x="300" y="164.5" font-weight="400">Khởi tạo MPU6050, nút SOS và tác vụ mạng</text>
+<text x="300" y="189.5" font-weight="400">Kiểm tra trạng thái mô hình TinyML</text>
+<path d="M300 205V225" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M285 240l15 -15 15 15 -15 15Z" fill="white" stroke="#274766" stroke-width="2"/>
+<path d="M300 255V280" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="95" y="280" width="410" height="70" rx="14" fill="#eaf4ff" stroke="#396887" stroke-width="1.6"/>
+<text x="300" y="309.5" font-weight="400">Đọc IMU theo chu kỳ, mục tiêu 50 Hz</text>
+<text x="300" y="334.5" font-weight="400">Kiểm tra tính liên tục của mẫu</text>
+<path d="M300 350V380" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M82 425l218 -45 218 45 -218 45Z" fill="#fff4d9" stroke="#936717" stroke-width="2"/>
+<text x="300" y="432" font-weight="400">Đủ mẫu và mô hình sẵn sàng?</text>
+<path d="M300 470V515" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="330" y="497" font-weight="400">[Có]</text>
+<rect x="110" y="515" width="380" height="70" rx="14" fill="#eaf4ff" stroke="#396887" stroke-width="1.6"/>
+<text x="300" y="544.5" font-weight="400">Suy luận TinyML khi được bật</text>
+<text x="300" y="569.5" font-weight="400">Kiểm tra điều kiện phát hiện FALL</text>
+<path d="M300 585V615" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M135 660l165 -45 165 45 -165 45Z" fill="#fff4d9" stroke="#936717" stroke-width="2"/>
+<text x="300" y="667" font-weight="400">Có FALL mới?</text>
+<path d="M300 705V745" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="330" y="732" font-weight="400">[Có]</text>
+<rect x="110" y="745" width="380" height="70" rx="14" fill="#eaf4ff" stroke="#396887" stroke-width="1.6"/>
+<text x="300" y="774.5" font-weight="400">Kích hoạt cảnh báo tại chỗ</text>
+<text x="300" y="799.5" font-weight="400">Đánh dấu FALL trong telemetry</text>
+<path d="M300 815V845" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M285 860l15 -15 15 15 -15 15Z" fill="white" stroke="#274766" stroke-width="2"/>
+<path d="M465 660H510V860H315" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="509" y="639" font-weight="400">[Không]</text>
+<path d="M82 425H59V900H285" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="103" y="482" font-weight="400">[Không]</text>
+<path d="M300 875V885" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M285 900l15 -15 15 15 -15 15Z" fill="white" stroke="#274766" stroke-width="2"/>
+<path d="M300 915V940" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M130 985l170 -45 170 45 -170 45Z" fill="#fff4d9" stroke="#936717" stroke-width="2"/>
+<text x="300" y="992" font-weight="400">Có yêu cầu SOS?</text>
+<path d="M300 1030V1070" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="330" y="1057" font-weight="400">[Có]</text>
+<rect x="115" y="1070" width="370" height="70" rx="14" fill="#eaf4ff" stroke="#396887" stroke-width="1.6"/>
+<text x="300" y="1099.5" font-weight="400">Cảnh báo tại chỗ</text>
+<text x="300" y="1124.5" font-weight="400">Đưa SOS vào hàng đợi</text>
+<path d="M300 1140V1170" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M285 1185l15 -15 15 15 -15 15Z" fill="white" stroke="#274766" stroke-width="2"/>
+<path d="M470 985H515V1185H315" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="510" y="963" font-weight="400">[Không]</text>
+<path d="M300 1200V1230" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="87.5" y="1230" width="425" height="70" rx="14" fill="#eaf4ff" stroke="#396887" stroke-width="1.6"/>
+<text x="300" y="1259.5" font-weight="400">Cập nhật dữ liệu chờ gửi</text>
+<text x="300" y="1284.5" font-weight="400">Tác vụ mạng xử lý độc lập</text>
+<path d="M172 1320H27V240H285" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="142" y="231" font-weight="400">Chu kỳ tiếp theo</text>
+<path d="M428 1320H562V1265H615" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="615" y="1230" width="280" height="70" rx="14" fill="#e5f7f1" stroke="#396887" stroke-width="1.6"/>
+<text x="755" y="1259.5" font-weight="400">Kết nối lại khi mất mạng</text>
+<text x="755" y="1284.5" font-weight="400">Gửi dữ liệu qua MQTT</text>
+<path d="M755 1230V1165" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="617.5" y="1095" width="275" height="70" rx="14" fill="#e5f7f1" stroke="#396887" stroke-width="1.6"/>
+<text x="755" y="1124.5" font-weight="400">Backend nhận bản tin</text>
+<text x="755" y="1149.5" font-weight="400">Kiểm tra topic và schema</text>
+<path d="M755 1095V1050" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M620 1005l135 -45 135 45 -135 45Z" fill="#fff4d9" stroke="#936717" stroke-width="2"/>
+<text x="755" y="1012" font-weight="400">Hợp lệ?</text>
+<path d="M755 960V885" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="787" y="934" font-weight="400">[Có]</text>
+<path d="M890 1005H905V1335H755V1355" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="848" y="1062" font-weight="400">[Không]</text>
+<rect x="625" y="1355" width="260" height="70" rx="14" fill="#e5f7f1" stroke="#396887" stroke-width="1.6"/>
+<text x="755" y="1397" font-weight="400">Bỏ bản tin không hợp lệ</text>
+<path d="M625 1390H612V1428H650" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M650 1420l16 16m0 -16l-16 16" stroke="#153753" stroke-width="3"/>
+<rect x="615" y="815" width="280" height="70" rx="14" fill="#e5f7f1" stroke="#396887" stroke-width="1.6"/>
+<text x="755" y="844.5" font-weight="400">Phân biệt DEVICE</text>
+<text x="755" y="869.5" font-weight="400">và SIMULATION</text>
+<path d="M755 815V745" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="615" y="675" width="280" height="70" rx="14" fill="#e5f7f1" stroke="#396887" stroke-width="1.6"/>
+<text x="755" y="704.5" font-weight="400">Lưu vào PostgreSQL</text>
+<text x="755" y="729.5" font-weight="400">Ghi cảnh báo nếu có</text>
+<path d="M755 675V605" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="615" y="535" width="280" height="70" rx="14" fill="#e5f7f1" stroke="#396887" stroke-width="1.6"/>
+<text x="755" y="564.5" font-weight="400">Phát sự kiện Socket.IO</text>
+<text x="755" y="589.5" font-weight="400">theo quyền truy cập</text>
+<path d="M895 570H940" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="940" y="535" width="230" height="70" rx="14" fill="#f2efff" stroke="#396887" stroke-width="1.6"/>
+<text x="1055" y="564.5" font-weight="400">Cập nhật dữ liệu</text>
+<text x="1055" y="589.5" font-weight="400">trên dashboard</text>
+<path d="M1055 605V675" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M930 720l125 -45 125 45 -125 45Z" fill="#fff4d9" stroke="#936717" stroke-width="2"/>
+<text x="1055" y="727" font-weight="400">Có cảnh báo?</text>
+<path d="M1055 765V830" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="1020" y="805" font-weight="400">[Có]</text>
+<rect x="946" y="830" width="218" height="70" rx="14" fill="#f2efff" stroke="#396887" stroke-width="1.6"/>
+<text x="1055" y="859.5" font-weight="400">Hiển thị FALL / SOS</text>
+<text x="1055" y="884.5" font-weight="400">cho người chăm sóc</text>
+<path d="M1055 900V970" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M1040 985l15 -15 15 15 -15 15Z" fill="white" stroke="#274766" stroke-width="2"/>
+<path d="M1180 720V985H1070" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="1135" y="800" font-weight="400">[Không]</text>
+<path d="M1055 1000V1050" stroke="#274766" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M1046 1050l18 18m0 -18l-18 18" stroke="#153753" stroke-width="3"/>
+<text x="1055" y="1107" font-weight="400">Kết thúc xử lý bản tin</text>
+<rect x="600" y="110" width="580" height="335" fill="#f6f9fe"/><text x="890" y="167" font-weight="700">HEALTHGUARD AI</text>
+<text x="890" y="211" font-weight="700">Hoạt động của phần mềm</text>
+<text x="890" y="287" font-weight="400">SOS hoạt động độc lập với TinyML.</text>
+<text x="890" y="327" font-weight="400">Nhánh FALL cần mô hình đã triển khai.</text>
+<text x="890" y="367" font-weight="400">Khi chưa có kết quả, hoạt động là UNKNOWN.</text>
+<text x="890" y="407" font-weight="400">Thiết bị tiếp tục lấy mẫu khi mất mạng.</text>
+<path d="M300 1300V1316" stroke="#274766" stroke-width="2" marker-end="url(#a)"/>
+<rect x="170" y="1316" width="260" height="8" fill="#153753"/></g>
+</svg>

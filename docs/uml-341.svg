@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1800" viewBox="0 0 1500 1800">
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+<path d="M0 0L8 4L0 8Z" fill="#264560"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial" font-size="24" text-anchor="middle" fill="#173855">
+<text x="750" y="44" font-weight="700">HEALTHGUARD AI    /    3.4a     •     Hoạt động của firmware ESP32-S3</text>
+<rect x="15" y="270" width="735" height="1510" rx="0" fill="#fbfdff" stroke="#7795ab" stroke-width="2"/>
+<rect x="15" y="270" width="735" height="64" rx="0" fill="#d7e9f7" stroke="#7795ab" stroke-width="2"/>
+<text x="382" y="310" font-weight="700">Vòng lặp chính  •  IMU và SOS</text>
+<rect x="750" y="270" width="735" height="1510" rx="0" fill="#fbfdff" stroke="#7795ab" stroke-width="2"/>
+<rect x="750" y="270" width="735" height="64" rx="0" fill="#d7e9f7" stroke="#7795ab" stroke-width="2"/>
+<text x="1117" y="310" font-weight="700">Tác vụ mạng  •  Wi-Fi và MQTT</text>
+<circle cx="750" cy="82" r="13"/>
+<path d="M750 95V116" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="513" y="116" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="750" y="152.5" font-weight="400">Khởi tạo IMU, ngoại vi và hàng đợi</text>
+<text x="750" y="183.5" font-weight="400">Kiểm tra TinyML nếu đã bật</text>
+<path d="M750 204V231" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="320" y="232" width="815" height="10" rx="0" fill="#173855" stroke="#7795ab" stroke-width="2"/>
+<path d="M350 242V252H50V360H332" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M350 342l18 18 -18 18 -18 -18Z" fill="white" stroke="#264560" stroke-width="2"/>
+<path d="M350 378V405" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M1085 242V252H785V360H1067" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M1085 342l18 18 -18 18 -18 -18Z" fill="white" stroke="#264560" stroke-width="2"/>
+<path d="M1085 378V405" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="113" y="405" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="350" y="441.5" font-weight="400">Đọc MPU6050 khi đến kỳ 20 ms</text>
+<text x="350" y="472.5" font-weight="400">Thử khởi tạo lại nếu IMU chưa sẵn sàng</text>
+<path d="M350 493V530" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M350 530l235 55 -235 55 -235 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="350" y="593" font-weight="400">Đủ điều kiện suy luận?</text>
+<path d="M350 640V690" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="392" y="673" font-weight="400">[Có]</text>
+<rect x="113" y="690" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="350" y="726.5" font-weight="400">Chạy TinyML trên cửa sổ hợp lệ</text>
+<text x="350" y="757.5" font-weight="400">Nếu lỗi, bỏ cửa sổ và chờ mẫu mới</text>
+<path d="M350 778V810" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M350 810l18 18 -18 18 -18 -18Z" fill="white" stroke="#264560" stroke-width="2"/>
+<path d="M585 585h70V828H368" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="623" y="562" font-weight="400">[Không]</text>
+<path d="M350 846V880" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M350 880l235 55 -235 55 -235 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="350" y="943" font-weight="400">FALL mới hợp lệ?</text>
+<path d="M350 990V1040" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="392" y="1023" font-weight="400">[Có]</text>
+<rect x="113" y="1040" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="350" y="1076.5" font-weight="400">Đặt cờ FALL chờ gửi</text>
+<text x="350" y="1107.5" font-weight="400">Kích hoạt cảnh báo tại chỗ</text>
+<path d="M350 1128V1160" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M350 1160l18 18 -18 18 -18 -18Z" fill="white" stroke="#264560" stroke-width="2"/>
+<path d="M585 935h70V1178H368" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="623" y="912" font-weight="400">[Không]</text>
+<path d="M350 1196V1230" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M350 1230l235 55 -235 55 -235 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="350" y="1293" font-weight="400">Nút SOS vừa nhấn?</text>
+<path d="M350 1340V1390" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="392" y="1373" font-weight="400">[Có]</text>
+<rect x="113" y="1390" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="350" y="1426.5" font-weight="400">Thử đưa SOS vào hàng đợi</text>
+<text x="350" y="1457.5" font-weight="400">Kích hoạt cảnh báo tại chỗ</text>
+<path d="M350 1478V1510" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M350 1510l18 18 -18 18 -18 -18Z" fill="white" stroke="#264560" stroke-width="2"/>
+<path d="M585 1285h70V1528H368" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="623" y="1262" font-weight="400">[Không]</text>
+<path d="M350 1546V1580" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="113" y="1580" width="474" height="88" rx="19" fill="#e8f3ff" stroke="#7795ab" stroke-width="2"/>
+<text x="350" y="1616.5" font-weight="400">Cập nhật ngoại vi và ghi đè</text>
+<text x="350" y="1647.5" font-weight="400">bản telemetry mới nhất</text>
+<path d="M350 1668V1738H710V360H368" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<rect x="848" y="405" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="1085" y="441.5" font-weight="400">Duy trì Wi-Fi và MQTT</text>
+<text x="1085" y="472.5" font-weight="400">Thử kết nối lại khi bị ngắt</text>
+<path d="M1085 493V530" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M1085 530l235 55 -235 55 -235 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="1085" y="593" font-weight="400">MQTT đã kết nối?</text>
+<path d="M1320 585H1435V378" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="1372" y="563" font-weight="400">[Không]</text>
+<path d="M1085 640V690" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="1128" y="670" font-weight="400">[Có]</text>
+<rect x="848" y="690" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="1085" y="726.5" font-weight="400">Xử lý MQTT và thử gửi SOS đến hạn</text>
+<text x="1085" y="757.5" font-weight="400">Chỉ bỏ SOS khỏi hàng khi gửi thành công</text>
+<path d="M1085 778V835" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M1085 835l235 55 -235 55 -235 -55Z" stroke="#b27c25" stroke-width="2" fill="#fff5dc"/>
+<text x="1085" y="898" font-weight="400">Đến kỳ gửi và có mẫu?</text>
+<path d="M1085 945V995" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="1127" y="978" font-weight="400">[Có]</text>
+<rect x="848" y="995" width="474" height="88" rx="19" fill="#def6ef" stroke="#7795ab" stroke-width="2"/>
+<text x="1085" y="1031.5" font-weight="400">Gửi telemetry mỗi 5 giây</text>
+<text x="1085" y="1062.5" font-weight="400">Gửi thành công thì xóa cờ FALL đã gửi</text>
+<path d="M1085 1083V1115" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<path d="M1085 1115l18 18 -18 18 -18 -18Z" fill="white" stroke="#264560" stroke-width="2"/>
+<path d="M1320 890h70V1133H1103" fill="none" stroke="#264560" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="1358" y="867" font-weight="400">[Không]</text>
+<path d="M1085 1151V1190H1467V360H1453" marker-end="url(#a)" fill="none" stroke="#264560" stroke-width="2.6" />
+<rect x="780" y="1240" width="675" height="490" rx="12" fill="#fff8ea" stroke="#7795ab" stroke-width="2"/>
+<text x="1117" y="1293" font-weight="700">Điều kiện và phạm vi</text>
+<text x="1117" y="1342" font-weight="400">Bản firmware có cấu hình mạng, tác vụ đã tạo.</text>
+<text x="1117" y="1391" font-weight="400">TinyML mặc định tắt. Suy luận cần mô hình</text>
+<text x="1117" y="1440" font-weight="400">sẵn sàng, đủ mẫu liên tục và đến lượt chạy.</text>
+<text x="1117" y="1489" font-weight="400">FALL phải là dự đoán dương mới, không còn</text>
+<text x="1117" y="1538" font-weight="400">FALL chờ gửi và cách lần báo trước ≥ 30 giây.</text>
+<text x="1117" y="1587" font-weight="400">Nút SOS đã lọc dội, độc lập với TinyML.</text>
+<text x="1117" y="1636" font-weight="400">Hàng đợi đầy có thể làm mất yêu cầu SOS.</text>
+<text x="1117" y="1685" font-weight="400">Gửi MQTT thành công chưa xác nhận ghi dữ liệu.</text>
+<path d="M1435 342l18 18 -18 18 -18 -18Z" stroke="#264560" fill="white" stroke-width="2"/><path d="M1417 360H1103" stroke="#264560" stroke-width="2" marker-end="url(#a)"/></g>
+</svg>
